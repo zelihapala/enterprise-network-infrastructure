@@ -4,8 +4,6 @@
 
 ## Project Overview
 
-## Project Overview
-
 This hands-on project simulates the design, implementation, configuration and management of an enterprise IT infrastructure for a fictional company with 70 employees across five departments.
 
 Using Cisco Packet Tracer and Oracle VirtualBox, the project combines enterprise networking with Windows client-server administration, covering network segmentation, switching, routing, wireless connectivity, virtualization, DHCP, DNS and network security.
