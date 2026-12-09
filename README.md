@@ -42,15 +42,20 @@ Packet Tracer and VirtualBox are separate lab environments representing the same
 
 - [x] Company scenario and initial network topology
 - [x] Windows 11 client deployment
-- [ ] Physical network cabling
+- [x] Physical network cabling
+- [x] Switch port allocation and interface verification
+- [x] Router interface activation using CLI and GUI
+- [x] Corporate, BYOD and guest wireless configuration
+- [x] Wireless device association and troubleshooting
 - [ ] IPv4 addressing and subnetting
 - [ ] VLANs, trunking and inter-VLAN routing
-- [ ] Corporate, BYOD and guest wireless networks
+- [ ] Static routing
 - [ ] ACLs, NAT/PAT, SSH and port security
 - [ ] Windows Server deployment
 - [ ] Isolated client-server network
 - [ ] DHCP and DNS services
-- [ ] Network testing and troubleshooting
+- [ ] End-to-end network testing and troubleshooting
+- [ ] Network segmentation and security verification
 
 ## Completed Work – Windows 11 Client Deployment
 
@@ -92,15 +97,75 @@ A Windows 11 Enterprise virtual machine was successfully deployed, configured an
 
 These tests were performed using VirtualBox NAT networking. The isolated client-server network is planned for a later stage.
 
+## Completed Work – Cisco Packet Tracer
+
+### V01 – Initial Network Topology
+
+- Enterprise network architecture and departmental layout
+- Network device selection and capacity planning
+- Core and access switch architecture
+- Server room, ISP and wireless infrastructure planning
+
+### V02 – Physical and Wireless Connectivity
+
+- Physical cabling and switch port allocation
+- Cisco IOS interface verification
+- Router interface activation using CLI and GUI
+- Corporate, BYOD and guest wireless configuration
+- WPA2-PSK authentication and AES encryption
+- Wireless adapter installation
+- Wireless association for 30 corporate laptops, two BYOD smartphones and one guest tablet
+- Wireless troubleshooting and BSSID identification
+
+Physical links and wireless associations have been established. End-to-end IP connectivity, routing and network segmentation remain pending.
+
+The observed 100 Mbps uplink speed requires further investigation.
+
+[Explore Packet Tracer Project Versions and Documentation](packet-tracer/)
+
 ## Technical Documentation
+
+### Windows 11 Client Deployment
 
 - [Windows 11 Client Deployment – Technical Report](docs/Windows11-Client-Deployment.pdf)
 - [Windows 11 Implementation – 25 Screenshots](screenshots/)
 - [Windows 11 Deployment – Step-by-Step Documentation](docs/windows-11-deployment.md)
 
+### Cisco Packet Tracer
+
+- [Packet Tracer Project Overview and Download Instructions](packet-tracer/README.md)
+- [V01 – Initial Network Topology (.pkt)](packet-tracer/Enterprise-Network-V01-Initial-Topology.pkt)
+- [V02 – Physical and Wireless Connectivity (.pkt)](packet-tracer/Enterprise-Network-V02-Physical-and-Wireless-Connectivity.pkt)
+- [V01 & V02 – Network Implementation Report (PDF)](packet-tracer/Enterprise-Network-Implementation-Report-V01-V02.pdf)
+
 ## Skills Demonstrated
 
-Virtualisation, Windows deployment, local administration, virtual hardware configuration, IPv4 addressing, connectivity testing, DNS verification, snapshot management and technical documentation.
+### Windows and Virtualisation
+
+- Virtual machine deployment
+- Windows installation and local administration
+- Virtual hardware configuration
+- IPv4 configuration and connectivity testing
+- DNS verification and snapshot management
+
+### Networking
+
+- Enterprise network architecture
+- Network device selection
+- Physical cabling and switch port management
+- Cisco IOS CLI and interface configuration
+- Wireless network configuration
+- WPA2 authentication and AES encryption
+- Wireless hardware installation
+- MAC address and BSSID identification
+- Network troubleshooting
+
+### Professional Skills
+
+- Technical documentation
+- Systematic problem-solving
+- Configuration verification
+- Version control using Git and GitHub
 
 ---
 
