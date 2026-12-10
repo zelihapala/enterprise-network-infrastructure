@@ -1,6 +1,6 @@
 # Enterprise Network & Windows Server Infrastructure
 
-**Status:** In Progress | **Type:** Hands-on Technical Lab | **Packet Tracer Version:** V05
+**Status:** In Progress | **Type:** Hands-on Technical Lab | **Packet Tracer Version:** V06 (Completed)
 
 ## Project Overview
 
@@ -109,15 +109,25 @@ Packet Tracer and VirtualBox are separate lab environments representing the same
 - [x] Authorised corporate connectivity testing
 - [x] Port security violation and recovery testing
 - [x] Authorised and unauthorised SSH access testing
-- [ ] Additional NAT translation verification
+- [x] Additional NAT translation verification
 - [ ] Additional ACL verification
 - [ ] Telnet rejection testing
-- [ ] Packet flow analysis using Simulation Mode
-- [ ] ARP, ICMP, DHCP and DNS packet analysis
+- [x] Packet flow analysis using Simulation Mode
+- [x] ARP, ICMP, DHCP and DNS packet analysis
 - [ ] Additional controlled fault simulation and troubleshooting
-- [ ] Network access matrix documentation
+- [x] Network access matrix documentation
 - [ ] Network configuration file documentation
 - [ ] Final infrastructure validation
+- [x] DHCP address release and renewal
+- [x] Inbound and outbound PDU inspection
+- [x] DNS resolution verification using nslookup
+- [x] IP addressing and VLAN table documentation
+- [x] Final Packet Tracer validation within the selected lab scope
+- [x] V06 technical report
+
+Additional departmental access restrictions, separate Telnet testing, further ACL verification and individual configuration file exports remain available for future development.
+
+Final infrastructure validation will also include the Windows Server and client-server networking stages.
 
 ## Completed Work – Windows 11 Client Deployment
 
@@ -304,15 +314,78 @@ The security tests demonstrate that the implemented controls restrict selected u
 
 External connectivity represents a simulated ISP and web server environment within Cisco Packet Tracer rather than access to the live internet.
 
+### V06 – Final Validation and Packet Analysis
+
+V06 builds on the previous implementation stages by examining network traffic, verifying active NAT translations and documenting the completed Packet Tracer infrastructure.
+
+The aim is to understand how network protocols operate within the configured environment and develop practical skills in packet inspection, network verification and troubleshooting.
+
+#### Simulation Mode and Packet Analysis
+
+- Cisco Packet Tracer Simulation Mode
+- Protocol filtering and event list inspection
+- ARP broadcast and Gratuitous ARP packet analysis
+- ICMP packet analysis
+- DHCP packet analysis
+- DHCP address release and renewal
+- DNS query and response analysis
+- Inbound and outbound PDU inspection
+- Ethernet and wireless frame inspection
+- Source and destination MAC address inspection
+- Source and destination IPv4 address inspection
+- UDP source and destination port inspection
+- DNS resolution using nslookup
+
+#### NAT/PAT Verification
+
+- External connectivity testing
+- Active NAT translation table inspection on R1
+- Inside Local and Inside Global address identification
+- Outside Global address identification
+- Verification of ICMP address translation
+
+The NAT translation table confirmed that internal client traffic was successfully translated by the edge router.
+
+#### Network Documentation
+
+- IP addressing and VLAN table
+- Network access control matrix
+- Packet analysis screenshots
+- NAT translation verification screenshots
+- Final Packet Tracer project file
+- Final technical implementation report
+
+### V06 – Final Validation Results
+
+| Test                 | Observation                                    | Result   |
+| -------------------- | ---------------------------------------------- | -------- |
+| ARP Packet Analysis  | Broadcast traffic and ARP fields inspected     | Verified |
+| ICMP Packet Analysis | ICMP traffic and packet headers inspected      | Verified |
+| DHCP Packet Analysis | DHCP traffic and UDP ports 67 and 68 inspected | Verified |
+| DHCP Address Renewal | Client IPv4 configuration successfully renewed | PASS     |
+| DNS Packet Analysis  | DNS query and response packets inspected       | Verified |
+| DNS Resolution       | www.example.com resolved to 203.0.113.10       | PASS     |
+| NAT/PAT Verification | Active address translations displayed on R1    | PASS     |
+
+Simulation Mode was used to observe selected network protocols and examine packet information within the implemented infrastructure.
+
+DHCP packet inspection and successful IP address renewal were verified. The complete four-stage DHCP DORA process was not individually captured.
+
+The V06 technical report documents the practical validation activities, IP addressing and VLAN allocation, and the network access control matrix.
+
 ### Current Implementation Status
 
-**Current Packet Tracer Version: V05**
+**Current Packet Tracer Version: V06 – Completed**
 
 Physical and wireless connectivity, VLAN segmentation, inter-VLAN routing, centralised DHCP, DNS, external routing, NAT/PAT and selected network security controls have been implemented.
 
-The next stages include additional configuration verification, packet flow analysis, controlled troubleshooting scenarios and Windows Server infrastructure deployment.
+Packet flow analysis, DHCP address renewal, DNS resolution and active NAT translation verification have also been completed.
 
 The observed 100 Mbps uplink speed remains an item for further investigation.
+
+The Packet Tracer implementation is complete within the selected lab scope. Additional configuration verification, controlled troubleshooting scenarios and individual configuration file exports remain available for future development.
+
+The next stage of the project will focus on Windows Server infrastructure deployment, isolated virtual networking, DHCP, DNS and client-server connectivity using Oracle VirtualBox.
 
 [Explore Packet Tracer Project Versions and Documentation](packet-tracer/)
 
@@ -334,10 +407,14 @@ The observed 100 Mbps uplink speed remains an item for further investigation.
 - [V04 – Network Implementation Report (PDF)](packet-tracer/Enterprise-Network-Implementation-Report-V04.pdf)
 - [V05 – DNS, External Connectivity and Network Security (.pkt)](packet-tracer/Enterprise-Network-V05-Final-Implementation.pkt)
 - [V05 – Network Implementation Report (PDF)](packet-tracer/Enterprise-Network-Implementation-Report-V05.pdf)
+- [V06 – Final Validation and Packet Analysis (.pkt)](packet-tracer/Enterprise-Network-V06-Final-Validation.pkt)
+- [V06 – Final Validation Report (PDF)](packet-tracer/Enterprise-Network-Implementation-Report-V06.pdf)
 
 The V04 technical report contains nine pages and 48 implementation screenshots documenting network configuration, verification, troubleshooting and connectivity testing.
 
 The V05 technical report contains eight pages documenting DNS, external routing, NAT/PAT, network security, controlled security violation testing and connectivity verification through practical implementation screenshots.
+
+The V06 technical report contains six pages documenting ARP, ICMP, DHCP and DNS packet analysis, NAT translation verification, IP addressing, VLAN allocation and the network access control matrix.
 
 ## Skills Demonstrated
 
@@ -379,6 +456,16 @@ The V05 technical report contains eight pages documenting DNS, external routing,
 - HTTP connectivity testing
 - Internal and external network connectivity verification
 - Systematic network troubleshooting
+- Simulation Mode and packet flow analysis
+- ARP and ICMP packet inspection
+- DHCP packet inspection and address renewal
+- DNS query and response analysis
+- Protocol filtering and event list interpretation
+- PDU inspection
+- Ethernet and wireless frame interpretation
+- IPv4 and UDP header inspection
+- NAT translation table interpretation
+- IP addressing and VLAN documentation
 
 ### Network Security
 
@@ -397,6 +484,7 @@ The V05 technical report contains eight pages documenting DNS, external routing,
 - Restricted remote administration
 - Authorised and unauthorised access testing
 - Security configuration verification
+- Network access control matrix documentation
 
 ### Professional Skills
 

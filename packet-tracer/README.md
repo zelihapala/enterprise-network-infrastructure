@@ -133,6 +133,51 @@ Guest and BYOD devices retain access to the required DNS and DHCP services.
 
 The external network and web server represent a simulated internet environment within Cisco Packet Tracer.
 
+### V06 – Final Validation and Packet Analysis
+
+[View Project File (.pkt)](Enterprise-Network-V06-Final-Validation.pkt)
+
+Building on the previous versions, this final stage focuses on observing network traffic, understanding packet behaviour, verifying network address translation and documenting the implemented infrastructure.
+
+- Cisco Packet Tracer Simulation Mode
+- Protocol filtering and event list inspection
+- ARP broadcast packet analysis
+- Gratuitous ARP packet inspection
+- ICMP packet analysis
+- DHCP packet analysis
+- DHCP address release and renewal
+- DNS query and response analysis
+- Inbound and outbound PDU inspection
+- Ethernet and wireless frame inspection
+- Source and destination MAC address verification
+- Source and destination IPv4 address inspection
+- UDP source and destination port inspection
+- DNS resolution using nslookup
+- Active NAT/PAT translation table verification
+- IP addressing and VLAN table documentation
+- Network access control matrix documentation
+- Final project configuration saving
+
+#### V06 Validation Results
+
+| Test | Description                             | Result   |
+| ---- | --------------------------------------- | -------- |
+| 01   | ARP broadcast and packet inspection     | Verified |
+| 02   | ICMP packet header inspection           | Verified |
+| 03   | DHCP packet and UDP port inspection     | Verified |
+| 04   | DHCP address release and renewal        | PASS     |
+| 05   | DNS query and response inspection       | Verified |
+| 06   | DNS name resolution using nslookup      | PASS     |
+| 07   | Active NAT/PAT translation verification | PASS     |
+
+Simulation Mode was used to observe selected network protocols and examine packet information within the implemented infrastructure.
+
+DHCP packet inspection and successful IP address renewal were verified. The complete four-stage DHCP DORA process was not individually captured.
+
+DNS testing confirmed that www.example.com resolved to the simulated external web server at 203.0.113.10.
+
+The NAT translation table confirmed that internal client traffic was successfully translated by the edge router.
+
 ## Technical Documentation
 
 ### V01 & V02 – Implementation Report
@@ -159,6 +204,14 @@ The report explains what was configured, how each configuration was implemented,
 
 It includes 36 practical implementation screenshots, configuration examples, security tests and troubleshooting procedures.
 
+### V06 – Final Validation Report
+
+[View Implementation Report – V06 (PDF)](Enterprise-Network-Implementation-Report-V06.pdf)
+
+A six-page technical report documenting ARP, ICMP, DHCP and DNS packet analysis, NAT/PAT translation verification and final network documentation.
+
+The report includes practical screenshots, packet inspection results, an IP addressing and VLAN table, a network access control matrix and a final validation summary.
+
 ## How to Open the Packet Tracer Files
 
 A compatible version of Cisco Packet Tracer must be installed on your computer.
@@ -174,6 +227,8 @@ You can then explore the network topology, inspect device configurations and tes
 GitHub does not support opening `.pkt` files directly in the browser.
 
 Each version represents a different stage of network implementation.
+
+V06 represents the final version of this Packet Tracer implementation.
 
 ## Implementation Progress
 
@@ -262,32 +317,46 @@ Each version represents a different stage of network implementation.
 - [x] Unauthorised SSH connection testing
 - [x] Corporate, BYOD and Guest HTTP testing
 - [ ] Additional internal DNS resolution verification
-- [ ] Active NAT translation table verification
+- [x] Active NAT translation table verification
 - [ ] Additional ACL and security policy verification
 - [ ] Telnet rejection testing
-- [ ] Simulation Mode packet flow analysis
+- [x] Simulation Mode packet flow analysis
 - [ ] Additional controlled troubleshooting scenarios
-- [ ] Final network validation
+- [x] Final network validation within the selected lab scope
+- [x] ARP packet analysis
+- [x] ICMP packet analysis
+- [x] DHCP packet analysis
+- [x] DHCP address release and renewal
+- [x] DNS packet analysis
+- [x] PDU inspection
+- [x] DNS resolution using nslookup
 
 ### Network Documentation
 
 - [x] V01 and V02 implementation report
 - [x] V04 implementation report
 - [x] V05 implementation report
-- [ ] Complete IP addressing and VLAN table
-- [ ] Network access control matrix
+- [x] V06 final validation report
+- [x] Complete IP addressing and VLAN table
+- [x] Network access control matrix
 - [ ] Router and switch configuration files
-- [ ] Final implementation and testing report
+- [x] Final implementation and testing report
+
+Unchecked items represent additional development and verification opportunities that were not completed within the final scope of this Packet Tracer lab.
 
 ## Project Status
 
-**In Progress – Current Version: V05**
+**Packet Tracer Implementation Completed – Final Version: V06**
 
 Physical and wireless connectivity, VLAN segmentation, inter-VLAN routing, centralised DHCP, DNS, static routing, NAT/PAT and external network connectivity have been implemented.
 
 Network security has been improved through Guest and BYOD access restrictions, switch port security, unused port shutdown and restricted SSH administration.
 
-The next stage, V06, will focus on final network validation, packet flow analysis, additional security verification, controlled troubleshooting and configuration documentation.
+V06 completes the selected validation activities through ARP, ICMP, DHCP and DNS packet analysis, DHCP address renewal, DNS resolution and active NAT translation verification.
+
+The IP addressing and VLAN table and network access control matrix are included in the final technical report.
+
+The next stage of the wider infrastructure project will focus on Windows Server deployment, virtual networking, DHCP, DNS and client-server connectivity using Oracle VirtualBox.
 
 Previous versions and technical reports will remain available to demonstrate the progressive development of the network infrastructure.
 
