@@ -1,12 +1,12 @@
 # Enterprise Network & Windows Server Infrastructure
 
-**Status:** In Progress | **Type:** Hands-on Technical Lab
+**Status:** In Progress | **Type:** Hands-on Technical Lab | **Packet Tracer Version:** V05
 
 ## Project Overview
 
 This hands-on project simulates the design, implementation, configuration and management of an enterprise IT infrastructure for a fictional company with 70 employees across five departments.
 
-Using Cisco Packet Tracer and Oracle VirtualBox, the project combines enterprise networking with Windows client-server administration, covering network segmentation, switching, routing, wireless connectivity, virtualization, DHCP, DNS and network security.
+Using Cisco Packet Tracer and Oracle VirtualBox, the project combines enterprise networking with Windows client-server administration, covering network segmentation, switching, routing, wireless connectivity, virtualisation, DHCP, DNS and network security.
 
 The project follows a structured implementation process, from initial infrastructure design to configuration, connectivity testing, security verification and systematic troubleshooting.
 
@@ -64,23 +64,32 @@ Packet Tracer and VirtualBox are separate lab environments representing the same
 - [x] Dynamic IP allocation for wired and wireless clients
 - [x] Static IP configuration for servers and printers
 - [x] Internal network connectivity testing
-- [ ] DNS configuration in Packet Tracer
-- [ ] Edge router IP configuration
-- [ ] Static and default routing
-- [ ] NAT/PAT configuration
-- [ ] External network connectivity
+- [x] DNS configuration in Packet Tracer
+- [x] Internal and external DNS records
+- [x] Edge router IP configuration
+- [x] Static and default routing
+- [x] NAT/PAT configuration
+- [x] Simulated external network connectivity
+- [x] External HTTP service configuration
 
 ### Network Security
 
-- [ ] Access Control Lists (ACLs)
-- [ ] Departmental access restrictions
-- [ ] BYOD access restrictions
-- [ ] Guest network isolation
-- [ ] Server and printer access restrictions
-- [ ] SSH configuration
-- [ ] Switch port security
-- [ ] Unused switch port shutdown
-- [ ] Network segmentation and security verification
+- [x] Extended Access Control Lists (ACLs)
+- [x] Standard ACL for SSH access
+- [x] BYOD access restrictions
+- [x] Guest network isolation from internal resources
+- [x] DHCP and DNS exceptions for restricted networks
+- [x] SSH version 2 configuration on the core switch
+- [x] SSH access restricted to the IT Support VLAN
+- [x] Switch port security on desktop access ports
+- [x] Sticky MAC address learning
+- [x] Port security restrict mode
+- [x] Controlled MAC address violation testing
+- [x] Connectivity recovery after a security violation
+- [x] Unused switch port shutdown
+- [x] Guest and BYOD security verification
+- [ ] Remaining departmental access restrictions
+- [ ] Additional server and printer access restrictions
 
 ### Windows Server Infrastructure
 
@@ -93,10 +102,21 @@ Packet Tracer and VirtualBox are separate lab environments representing the same
 
 ### Final Testing and Validation
 
-- [ ] End-to-end network testing
-- [ ] Packet flow analysis
-- [ ] Network security testing
-- [ ] Controlled fault simulation and troubleshooting
+- [x] Internal network connectivity testing
+- [x] External IP connectivity testing
+- [x] External DNS and HTTP connectivity testing
+- [x] Guest and BYOD ACL testing
+- [x] Authorised corporate connectivity testing
+- [x] Port security violation and recovery testing
+- [x] Authorised and unauthorised SSH access testing
+- [ ] Additional NAT translation verification
+- [ ] Additional ACL verification
+- [ ] Telnet rejection testing
+- [ ] Packet flow analysis using Simulation Mode
+- [ ] ARP, ICMP, DHCP and DNS packet analysis
+- [ ] Additional controlled fault simulation and troubleshooting
+- [ ] Network access matrix documentation
+- [ ] Network configuration file documentation
 - [ ] Final infrastructure validation
 
 ## Completed Work – Windows 11 Client Deployment
@@ -192,7 +212,7 @@ Building on the physical and wireless infrastructure established in V01 and V02,
 |   90 | Guest           | 192.168.90.0/24  | 192.168.90.1    |
 |  100 | Printers        | 192.168.100.0/24 | 192.168.100.1   |
 
-### Internal Connectivity Verification
+### V04 – Internal Connectivity Verification
 
 | Test                                 | Result |
 | ------------------------------------ | ------ |
@@ -205,17 +225,94 @@ Building on the physical and wireless infrastructure established in V01 and V02,
 | Corporate Wireless Connectivity      | PASS   |
 | BYOD and Guest Connectivity          | PASS   |
 
-All eight connectivity test categories passed, establishing baseline internal network reachability before security restrictions are applied.
+All eight connectivity test categories passed, establishing baseline internal network reachability before security restrictions were applied.
 
 Printer testing confirms network reachability rather than actual print functionality.
 
+### V05 – DNS, External Connectivity and Network Security
+
+V05 builds on the existing network by introducing DNS services, simulated external network access and additional security controls.
+
+The aim is to provide external connectivity while protecting internal resources and maintaining network access for authorised users.
+
+#### DNS and External Connectivity
+
+- Internal DNS server configuration
+- DNS A records for internal servers and network printers
+- External web server DNS record
+- Edge router and ISP network configuration
+- Static and default routing
+- NAT/PAT configuration
+- External IP connectivity testing
+- HTTP service configuration and browser testing
+
+#### Network Access Control
+
+- Extended ACL configuration for Guest and BYOD VLANs
+- Restrictions on access to internal network resources
+- DHCP and DNS traffic exceptions
+- External connectivity maintained for Guest and BYOD devices
+- Corporate user connectivity verification
+- ACL match counter verification
+
+#### Switch Port Security
+
+- Port security configured on 40 desktop access ports
+- Maximum of one secure MAC address per protected port
+- Sticky MAC address learning
+- Restrict violation mode
+- Secure MAC address table verification
+- Controlled MAC address change to simulate an unauthorised device
+- Security violation counter verification
+- Restoration of the original MAC address
+- Successful connectivity recovery
+
+#### Switch Hardening and Secure Remote Access
+
+- Shutdown of unused ports on both access switches
+- Shutdown of unused ports on the core switch
+- Local administrator authentication
+- Generation of 2048-bit RSA keys
+- SSH version 2 configuration
+- SSH-only remote access on configured VTY lines
+- Standard ACL restricting SSH access to the IT Support VLAN
+- Successful authorised SSH login
+- Rejection of an unauthorised SSH connection
+
+### V05 – Security and Connectivity Verification
+
+| Test                               | Expected Behaviour        | Result |
+| ---------------------------------- | ------------------------- | ------ |
+| Corporate PC to internal server    | Allowed                   | PASS   |
+| Corporate PC to external server    | Allowed                   | PASS   |
+| Guest tablet to internal server    | Blocked                   | PASS   |
+| Guest tablet to external server    | Allowed                   | PASS   |
+| BYOD smartphone to internal server | Blocked                   | PASS   |
+| BYOD smartphone to external server | Allowed                   | PASS   |
+| Sticky MAC address learning        | Successful                | PASS   |
+| Unauthorised MAC address traffic   | Blocked                   | PASS   |
+| Security violation counter         | Increased                 | PASS   |
+| Original MAC address restored      | Connectivity recovered    | PASS   |
+| Unused switch ports                | Administratively disabled | PASS   |
+| IT Support SSH connection          | Allowed                   | PASS   |
+| Management PC SSH connection       | Blocked                   | PASS   |
+| Corporate HTTP and DNS access      | Allowed                   | PASS   |
+| Guest HTTP and DNS access          | Allowed                   | PASS   |
+| BYOD HTTP and DNS access           | Allowed                   | PASS   |
+
+The security tests demonstrate that the implemented controls restrict selected unauthorised traffic while maintaining the required connectivity.
+
+External connectivity represents a simulated ISP and web server environment within Cisco Packet Tracer rather than access to the live internet.
+
 ### Current Implementation Status
 
-Physical and wireless connectivity, VLAN segmentation, inter-VLAN routing, centralised DHCP and internal IP connectivity have been implemented.
+**Current Packet Tracer Version: V05**
 
-DNS services, external routing, NAT/PAT and security restrictions remain pending in Packet Tracer.
+Physical and wireless connectivity, VLAN segmentation, inter-VLAN routing, centralised DHCP, DNS, external routing, NAT/PAT and selected network security controls have been implemented.
 
-The observed 100 Mbps uplink speed requires further investigation.
+The next stages include additional configuration verification, packet flow analysis, controlled troubleshooting scenarios and Windows Server infrastructure deployment.
+
+The observed 100 Mbps uplink speed remains an item for further investigation.
 
 [Explore Packet Tracer Project Versions and Documentation](packet-tracer/)
 
@@ -235,8 +332,12 @@ The observed 100 Mbps uplink speed requires further investigation.
 - [V01 & V02 – Network Implementation Report (PDF)](packet-tracer/Enterprise-Network-Implementation-Report-V01-V02.pdf)
 - [V04 – VLANs, Routing, DHCP and Connectivity (.pkt)](packet-tracer/Enterprise-Network-V04-Vlans-Connectivity.pkt)
 - [V04 – Network Implementation Report (PDF)](packet-tracer/Enterprise-Network-Implementation-Report-V04.pdf)
+- [V05 – DNS, External Connectivity and Network Security (.pkt)](packet-tracer/Enterprise-Network-V05-Final-Implementation.pkt)
+- [V05 – Network Implementation Report (PDF)](packet-tracer/Enterprise-Network-Implementation-Report-V05.pdf)
 
 The V04 technical report contains nine pages and 48 implementation screenshots documenting network configuration, verification, troubleshooting and connectivity testing.
+
+The V05 technical report contains eight pages documenting DNS, external routing, NAT/PAT, network security, controlled security violation testing and connectivity verification through practical implementation screenshots.
 
 ## Skills Demonstrated
 
@@ -263,16 +364,39 @@ The V04 technical report contains nine pages and 48 implementation screenshots d
 - SVI and default gateway configuration
 - Inter-VLAN routing
 - Routing table interpretation
+- Static and default routing
 - Centralised DHCP configuration
 - DHCP relay and IP helper addresses
 - Static and dynamic IP addressing
+- DNS server configuration and name resolution
+- DNS A record management
+- NAT/PAT configuration
 - Wireless network configuration
 - WPA2 authentication and AES encryption
 - Wireless hardware installation
 - MAC address and BSSID identification
 - Server and printer network connectivity
-- Network connectivity verification
+- HTTP connectivity testing
+- Internal and external network connectivity verification
 - Systematic network troubleshooting
+
+### Network Security
+
+- Standard and extended Access Control Lists
+- Guest network isolation
+- BYOD access restrictions
+- Network segmentation and access control
+- Switch port security
+- Sticky MAC address learning
+- MAC address violation testing
+- Security violation counter interpretation
+- Network connectivity recovery
+- Unused switch port shutdown
+- RSA key generation
+- SSH version 2 configuration
+- Restricted remote administration
+- Authorised and unauthorised access testing
+- Security configuration verification
 
 ### Professional Skills
 
@@ -290,4 +414,4 @@ This repository will be updated incrementally as each implementation stage is co
 
 Previous Packet Tracer versions and technical reports will remain available to demonstrate the progressive development of the infrastructure.
 
-All configurations are intended for a simulated laboratory environment.
+All configurations and credentials are intended exclusively for a simulated laboratory environment.
