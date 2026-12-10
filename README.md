@@ -40,6 +40,8 @@ Packet Tracer and VirtualBox are separate lab environments representing the same
 
 ## Project Objectives & Progress
 
+### Infrastructure and Wireless Networking
+
 - [x] Company scenario and initial network topology
 - [x] Windows 11 client deployment
 - [x] Physical network cabling
@@ -47,15 +49,55 @@ Packet Tracer and VirtualBox are separate lab environments representing the same
 - [x] Router interface activation using CLI and GUI
 - [x] Corporate, BYOD and guest wireless configuration
 - [x] Wireless device association and troubleshooting
-- [ ] IPv4 addressing and subnetting
-- [ ] VLANs, trunking and inter-VLAN routing
-- [ ] Static routing
-- [ ] ACLs, NAT/PAT, SSH and port security
+
+### Switching, Routing and Network Services
+
+- [x] Internal IPv4 addressing and subnetting
+- [x] VLAN creation and access port assignment
+- [x] Trunk port and allowed VLAN configuration
+- [x] Spanning Tree forwarding verification
+- [x] SVI and default gateway configuration
+- [x] Layer 3 inter-VLAN routing
+- [x] Routing table verification
+- [x] Centralised DHCP configuration in Packet Tracer
+- [x] DHCP relay configuration
+- [x] Dynamic IP allocation for wired and wireless clients
+- [x] Static IP configuration for servers and printers
+- [x] Internal network connectivity testing
+- [ ] DNS configuration in Packet Tracer
+- [ ] Edge router IP configuration
+- [ ] Static and default routing
+- [ ] NAT/PAT configuration
+- [ ] External network connectivity
+
+### Network Security
+
+- [ ] Access Control Lists (ACLs)
+- [ ] Departmental access restrictions
+- [ ] BYOD access restrictions
+- [ ] Guest network isolation
+- [ ] Server and printer access restrictions
+- [ ] SSH configuration
+- [ ] Switch port security
+- [ ] Unused switch port shutdown
+- [ ] Network segmentation and security verification
+
+### Windows Server Infrastructure
+
 - [ ] Windows Server deployment
 - [ ] Isolated client-server network
-- [ ] DHCP and DNS services
-- [ ] End-to-end network testing and troubleshooting
-- [ ] Network segmentation and security verification
+- [ ] Windows Server DHCP services
+- [ ] Windows Server DNS services
+- [ ] Client-server connectivity testing
+- [ ] Windows network troubleshooting
+
+### Final Testing and Validation
+
+- [ ] End-to-end network testing
+- [ ] Packet flow analysis
+- [ ] Network security testing
+- [ ] Controlled fault simulation and troubleshooting
+- [ ] Final infrastructure validation
 
 ## Completed Work – Windows 11 Client Deployment
 
@@ -117,7 +159,61 @@ These tests were performed using VirtualBox NAT networking. The isolated client-
 - Wireless association for 30 corporate laptops, two BYOD smartphones and one guest tablet
 - Wireless troubleshooting and BSSID identification
 
-Physical links and wireless associations have been established. End-to-end IP connectivity, routing and network segmentation remain pending.
+### V04 – VLANs, Routing, DHCP and Connectivity
+
+Building on the physical and wireless infrastructure established in V01 and V02, V04 introduces logical network segmentation, Layer 3 routing, centralised IP address management and internal network connectivity.
+
+- Configuration of ten VLANs
+- IPv4 addressing and subnetting
+- Departmental access port assignment
+- IEEE 802.1Q trunk configuration
+- Allowed VLAN and Spanning Tree verification
+- SVI and default gateway configuration
+- Inter-VLAN routing on the Layer 3 core switch
+- Centralised DHCP server configuration
+- DHCP relay using IP helper addresses
+- Dynamic IP allocation for wired and wireless devices
+- Static IP configuration for servers and printers
+- Corporate wireless association troubleshooting
+- Internal network connectivity testing and verification
+
+### VLAN and IPv4 Addressing Plan
+
+| VLAN | Purpose         | Network          | Default Gateway |
+| ---: | --------------- | ---------------- | --------------- |
+|   10 | Management      | 192.168.10.0/24  | 192.168.10.1    |
+|   20 | Finance         | 192.168.20.0/24  | 192.168.20.1    |
+|   30 | HR              | 192.168.30.0/24  | 192.168.30.1    |
+|   40 | Sales           | 192.168.40.0/24  | 192.168.40.1    |
+|   50 | IT Support      | 192.168.50.0/24  | 192.168.50.1    |
+|   60 | Servers         | 192.168.60.0/24  | 192.168.60.1    |
+|   70 | Corporate Wi-Fi | 192.168.70.0/24  | 192.168.70.1    |
+|   80 | BYOD            | 192.168.80.0/24  | 192.168.80.1    |
+|   90 | Guest           | 192.168.90.0/24  | 192.168.90.1    |
+|  100 | Printers        | 192.168.100.0/24 | 192.168.100.1   |
+
+### Internal Connectivity Verification
+
+| Test                                 | Result |
+| ------------------------------------ | ------ |
+| Same VLAN – Same Switch              | PASS   |
+| Same VLAN – Different Switches       | PASS   |
+| Different VLANs – Same Switch        | PASS   |
+| Different VLANs – Different Switches | PASS   |
+| Internal Server Connectivity         | PASS   |
+| Network Printer Connectivity         | PASS   |
+| Corporate Wireless Connectivity      | PASS   |
+| BYOD and Guest Connectivity          | PASS   |
+
+All eight connectivity test categories passed, establishing baseline internal network reachability before security restrictions are applied.
+
+Printer testing confirms network reachability rather than actual print functionality.
+
+### Current Implementation Status
+
+Physical and wireless connectivity, VLAN segmentation, inter-VLAN routing, centralised DHCP and internal IP connectivity have been implemented.
+
+DNS services, external routing, NAT/PAT and security restrictions remain pending in Packet Tracer.
 
 The observed 100 Mbps uplink speed requires further investigation.
 
@@ -137,6 +233,10 @@ The observed 100 Mbps uplink speed requires further investigation.
 - [V01 – Initial Network Topology (.pkt)](packet-tracer/Enterprise-Network-V01-Initial-Topology.pkt)
 - [V02 – Physical and Wireless Connectivity (.pkt)](packet-tracer/Enterprise-Network-V02-Physical-and-Wireless-Connectivity.pkt)
 - [V01 & V02 – Network Implementation Report (PDF)](packet-tracer/Enterprise-Network-Implementation-Report-V01-V02.pdf)
+- [V04 – VLANs, Routing, DHCP and Connectivity (.pkt)](packet-tracer/Enterprise-Network-V04-Vlans-Connectivity.pkt)
+- [V04 – Network Implementation Report (PDF)](packet-tracer/Enterprise-Network-Implementation-Report-V04.pdf)
+
+The V04 technical report contains nine pages and 48 implementation screenshots documenting network configuration, verification, troubleshooting and connectivity testing.
 
 ## Skills Demonstrated
 
@@ -154,19 +254,40 @@ The observed 100 Mbps uplink speed requires further investigation.
 - Network device selection
 - Physical cabling and switch port management
 - Cisco IOS CLI and interface configuration
+- IPv4 addressing and subnetting
+- VLAN configuration and logical network segmentation
+- Access and trunk port configuration
+- IEEE 802.1Q trunking
+- Spanning Tree forwarding verification
+- Layer 3 switching
+- SVI and default gateway configuration
+- Inter-VLAN routing
+- Routing table interpretation
+- Centralised DHCP configuration
+- DHCP relay and IP helper addresses
+- Static and dynamic IP addressing
 - Wireless network configuration
 - WPA2 authentication and AES encryption
 - Wireless hardware installation
 - MAC address and BSSID identification
-- Network troubleshooting
+- Server and printer network connectivity
+- Network connectivity verification
+- Systematic network troubleshooting
 
 ### Professional Skills
 
 - Technical documentation
 - Systematic problem-solving
 - Configuration verification
+- Technical troubleshooting
+- Implementation planning
+- Incremental project development
 - Version control using Git and GitHub
 
 ---
 
 This repository will be updated incrementally as each implementation stage is completed.
+
+Previous Packet Tracer versions and technical reports will remain available to demonstrate the progressive development of the infrastructure.
+
+All configurations are intended for a simulated laboratory environment.
